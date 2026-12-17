@@ -1,17 +1,12 @@
 {
- "updatedAt": "2026-12-17T01:30:21.834Z",
+ "updatedAt": "2026-12-17T07:46:19.456Z",
  "source": "Iowa DOT 511",
  "warnings": [],
  "items": [
   {
    "kind": "Winter road conditions",
    "route": "Highway 71",
-   "text": "Partially Covered with Snow, Partially Covered with Slush on 36, 38, 87 (15 road segments)."
-  },
-  {
-   "kind": "Winter road conditions",
-   "route": "Spencer area",
-   "text": "Partially Covered with Snow on 16, 30 (5 road segments)."
+   "text": "Partially Covered with Snow on 36, 38, 87 (9 road segments)."
   },
   {
    "kind": "Construction",
