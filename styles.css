@@ -263,8 +263,8 @@ h1,h2,h3 {
   --status:#ffc3b8
 }
 
-.hero:before {
-  content:'●  FIVE-DAY OUTLOOK';
+.hero .trip-label {
+
   display:block;
   font-size:10px;
   letter-spacing:2px;
@@ -1186,7 +1186,7 @@ h1,h2,h3 {
     padding:28px 26px;
     min-height:232px
   }
-  .hero:before {
+  .hero .trip-label {
     margin-bottom:17px;
     font-size:9px
   }
@@ -1502,4 +1502,52 @@ h1,h2,h3 {
   }
   .page-top .update-controls>span { text-align:left; }
   .page-top .action-buttons { flex-direction:row; }
+}
+
+/* Next scheduled Highway 71 trip */
+.hero-band {background:linear-gradient(120deg,#071214,#10282e);align-items:center}
+.hero .trip-label {color:#54e7db;font-weight:600;letter-spacing:1.6px}
+.hero h2 {font-size:clamp(28px,3vw,43px);max-width:none;color:white}
+.hero .timing {font-size:16px;color:#d2e7e8}
+.risk {color:var(--status);font-size:19px;margin-top:16px}
+.hero a {font-size:14px;color:#fff;margin-top:12px;text-underline-offset:4px}
+#stops {padding:18px 32px 18px 15px;color:#f3fffe}
+.stop,.game-weather {display:grid;grid-template-columns:1fr 1.6fr;align-items:center;gap:10px;font-size:15px}
+.stop {position:relative;padding:14px 0 14px 24px}
+.stop:before {content:'';position:absolute;left:0;top:50%;width:9px;height:9px;background:#4fe4df;border-radius:50%;transform:translateY(-50%)}
+.stop:after {content:'';position:absolute;left:4px;top:50%;height:100%;border-left:1px dashed #4fe4df88}
+.stop:last-child:after {content:none}
+.stop small,.game-weather small {display:block;font-size:13px;margin-top:3px;color:#acc6cb}
+.resources {margin:26px 0;grid-template-columns:1.25fr 1fr;align-items:start}
+.resources .section-heading {align-items:center}
+#games .game-date,.schedule-link {color:var(--c0);font-weight:600;font-size:14px}
+.game>strong {display:block;font-size:21px;margin-top:4px}
+.game p {margin:3px 0 10px;color:var(--muted);font-size:14px}
+#games .now {display:grid;gap:0;background:var(--bg);padding:0 14px;border-radius:10px}
+.game-weather {grid-template-columns:1fr 2fr auto;padding:12px 0;font-size:14px}
+.game-weather small {color:var(--muted)}
+.game-weather+.game-weather {border-top:1px solid var(--line)}
+#games summary,.schedule-link {display:block;cursor:pointer;padding:12px 0;min-height:44px}
+#games summary {display:list-item;font-weight:600}
+#games .note,.resources .list small,.resources .note,.drive-card .meta,.via,.tip {font-size:13px}
+.resources .list li,.resources .btn,.forecast-text,.card .sub {font-size:14px}
+.resources .list {max-height:260px;overflow:auto}
+.wrap {padding-top:20px}
+.site-header {min-height:80px}
+@media(max-width:900px){
+  .hero-band,.resources {grid-template-columns:1fr}
+  .hero {min-height:auto;padding:24px}
+  #stops {padding:0 24px 16px}
+  .stop {padding-block:10px}
+  .resources {gap:22px}
+}
+@media(max-width:580px){
+  .hero .timing,.stop {font-size:14px}
+  .hero h2 {font-size:27px}
+  .stop small,.game-weather small {font-size:12px}
+  .game-weather {grid-template-columns:1fr auto}
+  .game-weather>div {grid-row:2;grid-column:1/-1}
+  .game-weather b small {display:inline;margin-left:8px}
+  .resources .card {padding:15px}
+  .resources .btn {font-size:13px}
 }

@@ -17,45 +17,30 @@
 <a class="skip-link" href="#main">Skip to forecast</a>
 <header class="site-header">
   <a class="brand" href="./" aria-label="The Family Drive Forecast home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M9 29 13 3h6l4 26M16 6v5m0 5v5m0 5v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h1 class="brand-title"><span>The Family</span><span>Drive Forecast</span></h1></a>
-  <nav aria-label="Main navigation"><a href="#outlook">Week ahead</a><a href="#detail">Your drives</a><a href="#road-section">Road reports <span aria-hidden="true">↗</span></a></nav>
+  <nav aria-label="Main navigation"><a href="#outlook">Week ahead</a><a href="#games-title">Game days</a><a href="#road-section">Road reports <span aria-hidden="true">↗</span></a></nav>
   <span class="location"><span aria-hidden="true">◎</span> Northwest Iowa</span>
 </header>
 <main class="wrap" id="main">
   <div class="page-top"><div><p class="eyebrow">SPENCER &nbsp; / &nbsp; STORM LAKE</p></div><div class="update-controls"><span id="updated" role="status">Getting the forecast</span><div class="action-buttons"><select id="appearance" aria-label="Appearance"><option value="system">Auto theme</option><option value="light">Light mode</option><option value="dark">Dark mode</option></select><button id="refresh" type="button"><span aria-hidden="true">↻</span> Refresh</button></div></div></div>
   <div class="hero-band">
     <section class="hero" id="hero" aria-live="polite"><h2>Checking the roads</h2><p>Pulling the National Weather Service forecast for your drives.</p></section>
-    <div class="route-scene">
-      <svg viewBox="0 0 520 240" role="img" aria-labelledby="route-title route-desc">
-        <title id="route-title">Your corner of Iowa</title><desc id="route-desc">A schematic of the family routes from Spencer south along Highway 71 to Storm Lake. Not a navigation map.</desc>
-        <defs><pattern id="fields" width="50" height="50" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)"><path d="M0 0v50" stroke="var(--map-lines)" stroke-width="1"/></pattern></defs>
-        <path fill="var(--map-bg)" d="M0 0h520v240H0z"/><path fill="url(#fields)" d="M0 0h520v240H0z"/>
-        <path d="M0 195c70-70 85-40 140-65s80-100 170-90 130 75 210 35" stroke="var(--map-field)" stroke-width="45" fill="none"/>
-        <path d="M440-20c-20 50-70 40-65 85s65 25 35 65-55 30-35 65 65 20 70 65" stroke="var(--map-water)" stroke-width="13" fill="none"/>
-        <path d="M0 64h520M0 170h520M108 0v240M310 0v240" stroke="var(--map-streets)" stroke-width="5"/>
-        <path d="M147 54c30 0 45 18 45 48v53c0 26 20 32 42 32h83" stroke="var(--map-marker)" stroke-width="14" fill="none" stroke-linecap="round"/>
-        <path d="M147 54c30 0 45 18 45 48v53c0 26 20 32 42 32h83" stroke="var(--map-route)" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <path d="M147 54c30 0 45 18 45 48v53c0 26 20 32 42 32h83" stroke="var(--map-dashes)" stroke-width="1" stroke-dasharray="3 6" fill="none"/>
-        <circle cx="147" cy="54" r="9" fill="var(--map-route)" stroke="var(--map-marker)" stroke-width="4"/><circle cx="317" cy="187" r="9" fill="var(--map-route)" stroke="var(--map-marker)" stroke-width="4"/>
-        <g fill="var(--map-text)" font-family="Figtree,system-ui,sans-serif"><text x="166" y="48" font-size="17" font-weight="600">Spencer</text><text x="330" y="184" font-size="17" font-weight="600">Storm Lake</text><text x="217" y="225" font-size="10" letter-spacing="2">YOUR CORNER OF IOWA</text></g>
-        <rect x="174" y="109" width="36" height="30" rx="7" fill="var(--map-marker)" stroke="var(--map-border)"/><text x="192" y="129" text-anchor="middle" fill="var(--map-text)" font-family="system-ui" font-size="15" font-weight="700">71</text>
-        <g transform="translate(462 23)" stroke="var(--map-compass)" fill="none"><path d="M0 28V5m-5 7 5-7 5 7"/><text x="0" y="0" text-anchor="middle" fill="var(--map-compass)" stroke="none" font-family="system-ui" font-size="9">N</text></g>
-      </svg><span class="scene-caption">Familiar routes. A more informed start.</span>
-    </div>
+    <div id="stops" aria-label="Beth’s route forecast"></div>
   </div>
   <div class="alerts" id="alerts" aria-label="Weather alerts"></div>
+  <div class="resources">
+    <section aria-labelledby="games-title"><div class="section-heading"><div><p class="eyebrow">SPENCER TIGERS · GIRLS BASKETBALL</p><h2 id="games-title">Game travel</h2></div><span class="section-icon" aria-hidden="true">🏀</span></div><div class="card" id="games"></div></section>
+    <section id="road-section" aria-labelledby="roads-title"><div class="section-heading"><div><p class="eyebrow">BEFORE YOU GO</p><h2 id="roads-title">Iowa 511 reports</h2></div><span class="section-icon" aria-hidden="true">↗</span></div><div class="card" id="roads"></div></section>
+  </div>
   <section class="outlook panel" id="outlook" aria-labelledby="outlook-title">
-    <div class="section-heading"><div><p class="eyebrow">PLAN YOUR WEEK</p><h2 id="outlook-title">Five days, three familiar drives.</h2></div><span class="section-hint">Select a day to explore <span aria-hidden="true">↘</span></span></div>
+    <div class="section-heading"><div><p class="eyebrow">PLAN YOUR WEEK</p><h2 id="outlook-title">Five-day drive outlook</h2></div><span class="section-hint">Select a day to explore <span aria-hidden="true">↘</span></span></div>
     <div id="week" aria-label="Five-day drive conditions"></div>
     <div class="week-foot"><div class="legend" aria-label="Condition key"><span class="l0">Clear</span><span class="l1">Watch</span><span class="l2">Rough</span><span class="l3">Avoid</span></div><p class="note">Worst of the morning & afternoon. Later days may change.</p></div>
   </section>
   <section id="detail" aria-live="polite" aria-label="Selected day drive details"></section>
-  <div class="resources">
-    <section id="road-section" aria-labelledby="roads-title"><div class="section-heading"><div><p class="eyebrow">BEFORE YOU GO</p><h2 id="roads-title">On the road</h2></div><span class="section-icon" aria-hidden="true">↗</span></div><div class="card" id="roads"></div></section>
-    <section aria-labelledby="games-title"><div class="section-heading"><div><p class="eyebrow">BEYOND THE EVERYDAY</p><h2 id="games-title">Game day, covered.</h2></div><span class="section-icon" aria-hidden="true">⚑</span></div><div class="card" id="games"></div></section>
-  </div>
 </main>
 <footer class="site-footer"><div><p>A better picture before you head out.</p></div><p>Weather from the National Weather Service · Road reports from Iowa 511.<br>Forecast ratings are guidance. Always check conditions before you go.</p></footer>
 
+<script src="games.js"></script>
 <script>
 /* ============ EDIT THIS SECTION ============ */
 const TZ = 'America/Chicago';
@@ -66,10 +51,10 @@ const STORM_LAKE = {name:'Storm Lake', lat:42.6411, lon:-95.2097};
 // depart = 24-hour clock time you leave, mins = how long the drive takes.
 // am = drive to work or school, pm = drive home. Change times here if your schedule shifts.
 const DRIVES = [
+  {id:'wife', short:'Beth', name:"Beth’s drive", sub:'Highway 71 to BVU, Storm Lake',
+   points:[SPENCER, MID, STORM_LAKE], am:{depart:'07:20', mins:55}, pm:{depart:'16:30', mins:55}},
   {id:'me',   short:'You',  name:'Your drive',   sub:'Home to the Merrill Company, Spencer',
    points:[SPENCER], am:{depart:'06:07', mins:20}, pm:{depart:'16:15', mins:20}},
-  {id:'wife', short:'Wife', name:"Wife's drive", sub:'Highway 71 to BVU, Storm Lake',
-   points:[SPENCER, MID, STORM_LAKE], am:{depart:'07:20', mins:55}, pm:{depart:'16:30', mins:55}},
   {id:'kids', short:'Kids', name:"Kids' drive",  sub:'Spencer High School and Middle School',
    points:[SPENCER], am:{depart:'07:35', mins:15}, pm:{depart:'15:30', mins:15}}
 ];
@@ -78,9 +63,11 @@ const DRIVES = [
 // Example: {date:'2026-11-24', sport:'Volleyball', opponent:'Spirit Lake', town:'Spirit Lake', time:'19:00', home:false},
 // For a town not in TOWNS below, add lat and lon to the game.
 const GAMES = [
+  ...(typeof TIGERS==='undefined'?[]:TIGERS),
 ];
 
 const TOWNS = {
+  'Rock Valley':[43.2053,-96.2950], 'Hull':[43.1886,-96.1336],
   'Spencer':[43.1414,-95.1444], 'Storm Lake':[42.6411,-95.2097], 'Spirit Lake':[43.4227,-95.1064],
   'Milford':[43.3277,-95.1522], 'Estherville':[43.4011,-94.8283], 'Emmetsburg':[43.1130,-94.6800],
   'Algona':[43.0700,-94.2330], 'Fort Dodge':[42.4975,-94.1680], 'Sheldon':[43.1808,-95.8542],
@@ -126,7 +113,7 @@ async function getJSON(url,ttlMin){
   if(!FORCE){
     try{const c=JSON.parse(localStorage.getItem('nws:'+url)||'null'); if(c&&Date.now()-c.t<ttlMin*60000) return c.d;}catch(e){}
   }
-  const r=await fetch(url);
+  const r=await fetch(url,{signal:AbortSignal.timeout(12000)});
   if(!r.ok) throw new Error(url+' '+r.status);
   const d=await r.json();
   try{localStorage.setItem('nws:'+url,JSON.stringify({t:Date.now(),d}));}catch(e){}
@@ -198,60 +185,54 @@ function evalSamples(samples){
       const st=Date.parse(a.onset||a.effective), en=Date.parse(a.ends||a.expires);
       if(s.t>=st-30*60000&&s.t<=en){ r.lvl=Math.max(r.lvl,lv); if(!r.why.includes(a.event)) r.why.push(a.event); }
     }
-    rows.push({s,p,...r});
+    rows.push({s,p,...r,alertsMissing:!ALERTS[key(s.pt)]});
   }
   const ok=rows.filter(r=>r.p);
   if(!ok.length) return {status:rows.every(r=>r.past)?'past':'none'};
   const worst=ok.reduce((a,b)=>b.lvl>a.lvl?b:a,ok[0]);
   const lvl=worst.lvl, why=[];
   ok.forEach(r=>r.why.forEach(w=>{if(!why.includes(w))why.push(w);}));
-  return {status:'ok',lvl,why,worst,rows:ok};
+  return {status:'ok',lvl,why,worst,rows:ok,partial:ok.length<samples.length||ok.some(x=>x.alertsMissing)};
 }
 function evalWindow(drive,wkey,ds){
   const k=drive.id+wkey+ds; if(MEMO.has(k)) return MEMO.get(k);
   const win=drive[wkey], start=zoned(ds,win.depart).getTime(), n=drive.points.length;
   const samples = n===1
     ? [{pt:drive.points[0],t:start},{pt:drive.points[0],t:start+win.mins*60000}]
-    : drive.points.map((pt,i)=>({pt,t:start+win.mins*60000*i/(n-1)}));
+    : (wkey==='pm'?[...drive.points].reverse():drive.points).map((pt,i)=>({pt,t:start+win.mins*60000*i/(n-1)}));
   const r=evalSamples(samples); MEMO.set(k,r); return r;
 }
 function dayLevel(drive,ds){
   const a=evalWindow(drive,'am',ds), p=evalWindow(drive,'pm',ds);
   const lv=[a,p].filter(x=>x.status==='ok').map(x=>x.lvl);
-  return lv.length?Math.max(...lv):null;
+  if(!lv.length || (!Math.max(...lv) && [a,p].some(x=>x.partial||x.status==='none'))) return null;
+  return Math.max(...lv);
 }
 
 /* ---------- render ---------- */
 let DAYS=[], SEL=0, ROADS=null;
 
-function whenPhrase(day,wkey){
-  const am=wkey==='am';
-  if(day.i===0) return am?'this morning':'this afternoon';
-  if(day.i===1) return am?'tomorrow morning':'tomorrow afternoon';
-  return utcFmt({weekday:'long'}).format(day.dt)+(am?' morning':' afternoon');
-}
 function renderHero(){
-  let best=-1, at=null;
-  for(const d of DAYS) for(const w of ['am','pm']) for(const dr of DRIVES){
-    const r=evalWindow(dr,w,d.ds);
-    if(r.status==='ok'&&r.lvl>best){best=r.lvl; at={d,w};}
-  }
+  const beth=DRIVES[0], now=Date.now();
+  const trips=DAYS.flatMap(day=>['am','pm'].map(w=>({
+    day,w,start:+zoned(day.ds,beth[w].depart),r:evalWindow(beth,w,day.ds)
+  }))).filter(t=>t.start+beth[t.w].mins*60000>now);
+  const {day,w,start,r}=trips[0];
+  const stops=w==='am'?beth.points:[...beth.points].reverse();
   const hero=document.getElementById('hero');
-  if(best<0){
-    hero.className='hero'; hero.innerHTML='<h2>No forecast yet</h2><p>The National Weather Service did not return data for your drives. Tap Refresh to try again.</p>'; return;
-  }
-  if(best===0){
-    const last=utcFmt({weekday:'long'}).format(DAYS[DAYS.length-1].dt);
-    hero.className='hero l0';
-    hero.innerHTML=`<h2>Clear driving through ${last}</h2><p>No snow, ice, fog or heavy rain in the forecast for your drive times.</p>`; return;
-  }
-  const when=whenPhrase(at.d,at.w);
-  const head=best===3?`Avoid travel ${when}`:best===2?`Rough driving ${when}`:`Heads up for ${when}`;
-  const hit=DRIVES.map(dr=>({dr,r:evalWindow(dr,at.w,at.d.ds)})).filter(x=>x.r.status==='ok'&&x.r.lvl===best);
-  const names=hit.map(x=>x.dr.short).join(' and ');
-  const why=[]; hit.forEach(x=>x.r.why.forEach(w=>{const l=w[0].toLowerCase()+w.slice(1); if(!why.includes(l))why.push(l);}));
-  hero.className='hero l'+best;
-  hero.innerHTML=`<h2>${esc(head)}</h2><p>Affects ${esc(names)}: ${esc(why.join(', '))}.</p>`;
+  const hazard=trips.slice(1).find(t=>t.r.lvl>0);
+  hero.className='hero '+(r.status==='ok'?'l'+r.lvl:'');
+  const headline=r.status!=='ok'?'Forecast unavailable':r.partial&&!r.lvl?'Partial forecast':LEVELS[r.lvl].word+' · '+(r.why.join(', ')||'No weather hazards flagged');
+  hero.innerHTML=`<div class="trip-label">BETH · HIGHWAY 71 · ${start<now?'SCHEDULED NOW':'NEXT DRIVE'}</div>
+    <h2>${stops[0].name} → ${stops.at(-1).name}</h2>
+    <p class="timing">${utcFmt({weekday:'long',month:'short',day:'numeric'}).format(day.dt)} · ${fmtTime(start)} – ${fmtTime(start+beth[w].mins*60000)}</p>
+    <strong class="risk">${esc(headline)}</strong>
+    ${hazard?`<a href="#detail" data-trip="${DAYS.indexOf(hazard.day)}">Later · ${fmtWhen(hazard.start)} · ${LEVELS[hazard.r.lvl].word} — ${esc(hazard.r.why.join(', '))} →</a>`:''}`;
+  document.getElementById('stops').innerHTML=stops.map((pt,i)=>{
+    const row=r.rows?.find(x=>x.s.pt===pt), p=row?.p;
+    return `<div class="stop"><div><b>${pt.name}</b><small>${fmtTime(start+Math.round(i*beth[w].mins/2)*60000)}</small></div>
+      <div>${p?`<b>${icon(p)} ${p.temperature}°F · ${esc(p.shortForecast)}</b><small>Wind ${esc(p.windDirection||'')} ${esc(p.windSpeed)} · ${p.probabilityOfPrecipitation?.value??'—'}% precip.</small>`:'No forecast'}</div></div>`;
+  }).join('');
 }
 function renderAlerts(){
   const seen=new Map();
@@ -279,9 +260,9 @@ function renderWeek(){
 function winHTML(dr,wkey,label,ds){
   const win=dr[wkey], r=evalWindow(dr,wkey,ds);
   const head=`<div class="win-top"><span class="when"><span class="window-label">${label}</span><span class="departure">${fmtHM(win.depart)} <small>departure</small></span></span>`;
-  if(r.status!=='ok'){
+  if(r.status!=='ok'||(r.partial&&!r.lvl)){
     const past=r.status==='past';
-    return `<div class="win">${head}<span class="pill lx">${past?'Done':'No data'}</span></div><p class="meta">${past?'This drive already happened.':'The forecast does not reach this far yet.'}</p></div>`;
+    return `<div class="win">${head}<span class="pill lx">${past?'Done':'No data'}</span></div><p class="meta">${past?'This drive already happened.':'Full route forecast unavailable.'}</p></div>`;
   }
   const p=r.worst.p;
   const via=dr.points.length>1?`<p class="via">${r.rows.map(x=>esc(x.s.pt.name)+' '+x.p.temperature+'°, '+esc(x.p.shortForecast.toLowerCase())).join('; ')}</p>`:'';
@@ -321,53 +302,68 @@ function upcomingGames(){
   const [y,m,d]=todayStr().split('-').map(Number), start=todayStr(), end=new Date(Date.UTC(y,m-1,d+7,12)).toISOString().slice(0,10);
   return GAMES.filter(g=>g.date>=start&&g.date<=end).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
 }
+function gameWeather(pt,t,label){
+  const r=evalSamples([{pt,t}]), p=r.worst?.p;
+  return `<div class="game-weather"><b>${label}<small>${fmtTime(t)}</small></b>
+    ${p?`<div>${icon(p)} ${p.temperature}°F · ${esc(p.shortForecast)}
+      <small>Wind ${esc(p.windSpeed)} · ${p.probabilityOfPrecipitation?.value??'—'}% precip.</small>
+      ${r.why.length?`<small>${esc(r.why.join(', '))}</small>`:''}</div>
+      <span class="pill l${r.lvl}">${LEVELS[r.lvl].word}</span>`:'<span>Forecast unavailable</span>'}</div>`;
+}
 function renderGames(){
-  const el=document.getElementById('games'), list=upcomingGames();
-  if(!list.length){
-    el.innerHTML=GAMES.length?'<div class="empty-state"><span aria-hidden="true">⚑</span><h3>A quiet week on the sidelines.</h3><p class="meta">No games scheduled in the next seven days.</p></div>':'<div class="empty-state"><span aria-hidden="true">⚑</span><h3>Ready for the next away game.</h3><p class="meta">Your game travel forecasts will appear here when the family schedule is added.</p></div>';
-    return;
-  }
-  el.innerHTML=list.map(g=>{
-    const pt=gameCoords(g), t=zoned(g.date,g.time).getTime();
-    const day=utcFmt({weekday:'short',month:'short',day:'numeric'}).format(new Date(g.date+'T12:00:00Z'));
-    const title=`${esc(g.sport)} ${g.home?'vs':'at'} ${esc(g.opponent)}`;
-    if(!pt) return `<div class="game"><div class="win-top"><span class="when">${title}</span></div><p class="meta">${day}, ${fmtHM(g.time)}. Add a lat and lon for ${esc(g.town||'this town')} to get its forecast.</p></div>`;
-    const r=evalSamples([{pt,t},{pt,t:t+150*60000}]);
-    if(r.status!=='ok') return `<div class="game"><div class="win-top"><span class="when">${title}</span><span class="pill lx">No data</span></div><p class="meta">${day}, ${fmtHM(g.time)}${g.home?'':' in '+esc(pt.name)}. The forecast does not reach this far yet.</p></div>`;
-    const p=r.worst.p;
-    return `<div class="game"><div class="win-top"><span class="when">${title}</span><span class="pill l${r.lvl}">${LEVELS[r.lvl].word}</span></div>
-      <p class="meta">${day}, ${fmtHM(g.time)}${g.home?', home game':' in '+esc(pt.name)}</p>
-      <p class="now"><span class="weather-icon" aria-hidden="true">${icon(p)}</span><span><strong>${p.temperature}°<small>F</small></strong><span class="forecast-text">${esc(p.shortForecast)}</span></span></p>
-      <p class="meta">Wind ${esc(p.windDirection||'')} ${esc(p.windSpeed)}. Conditions at the game and two and a half hours later.</p>
-      ${r.why.length?`<div class="tags">${r.why.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:''}</div>`;
-  }).join('');
+  const all=GAMES.filter(g=>g.date>=todayStr()&&(!g.time||+zoned(g.date,g.time)+150*60000>Date.now()))
+    .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  const near=upcomingGames();
+  const cards=all.map(g=>{
+    const pt=gameCoords(g), time=g.time?+zoned(g.date,g.time):null;
+    const day=utcFmt({weekday:'short',month:'short',day:'numeric'}).format(new Date(g.date+'T12:00Z'));
+    const title=esc(g.sport)+' '+(g.home?'vs ':'at ')+esc(g.opponent);
+    const weather=pt&&time&&near.includes(g);
+    const heading=`<span class="game-date">${day} · ${time?fmtTime(time):'Time TBD'} · ${g.home?'Home':'Away'}</span><strong>${title}</strong>`;
+    return `<article class="game">${heading}<p>${esc(g.location||pt?.name||g.town||'Venue TBD')}</p>
+      ${weather?`<div class="now">${gameWeather(pt,time,'Tipoff')}${gameWeather(pt,time+150*60000,'After game')}</div>`:
+      '<p class="meta">'+(!pt||!time?'Waiting for venue or time.':'Weather appears within a week of tipoff.')+'</p>'}</article>`;
+  });
+  const count=Math.max(1,all.filter(g=>near.includes(g)).length);
+  document.getElementById('games').innerHTML=(cards.slice(0,count).join('')||'<p>No upcoming games listed.</p>')+
+    (cards.length>count?`<details><summary>Remaining schedule (${cards.length-count})</summary>${cards.slice(count).join('')}</details>`:'')+
+    '<p class="note">Venue weather · After game is estimated at 2½ hours after tipoff. All times Central.</p><a class="schedule-link" href="https://calista-basketball-2026.onrender.com/">Check the team schedule ↗</a>';
 }
-function renderAll(){
-  MEMO=new Map();
-  renderHero(); renderAlerts(); renderWeek(); renderDetail(); renderRoads(); renderGames();
-}
+
 
 /* ---------- load ---------- */
 let LOADED_AT=0;
 async function load(force){
+
+  const btn=document.getElementById('refresh'); if(btn.disabled) return;
   FORCE=!!force;
-  const btn=document.getElementById('refresh'); btn.disabled=true; btn.textContent='Refreshing…';
+  btn.disabled=true; btn.textContent='Refreshing…';
   DAYS=workdays(); if(SEL>=DAYS.length) SEL=0;
   const pts=new Map();
   DRIVES.forEach(dr=>dr.points.forEach(p=>pts.set(key(p),p)));
+  const commuteCount=pts.size;
   upcomingGames().forEach(g=>{const p=gameCoords(g); if(p) pts.set(key(p),p);});
+  if(!LOADED_AT) renderGames();
   const all=[...pts.values()];
   HOURLY={}; ALERTS={};
-  const res=await Promise.allSettled(all.map(async pt=>{
+  const roadsRequest=fetch('roads.json',{cache:'no-store',signal:AbortSignal.timeout(12000)}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const loadPoint=async pt=>{
     const [h,a]=await Promise.allSettled([hourlyFor(pt),alertsFor(pt)]);
     if(h.status==='fulfilled') HOURLY[key(pt)]=h.value;
     if(a.status==='fulfilled') ALERTS[key(pt)]=a.value;
     if(h.status==='rejected') throw h.reason;
-  }));
-  try{const r=await fetch('roads.json',{cache:'no-store'}); ROADS=r.ok?await r.json():null;}catch(e){ROADS=null;}
-  renderAll();
-  const failed=res.every(r=>r.status==='rejected');
-  if(failed) document.getElementById('hero').insertAdjacentHTML('afterend','<div class="err">Could not reach the National Weather Service. Check your connection, then tap Refresh.</div>');
+  };
+  const requests=all.map(loadPoint);
+  const complete=Promise.allSettled(requests);
+  await Promise.allSettled(requests.slice(0,commuteCount));
+  MEMO.clear();
+  renderHero(); renderAlerts(); renderWeek(); renderDetail();
+  ROADS=await roadsRequest;
+  renderRoads();
+  await complete;
+  renderGames();
+  const failed=!DRIVES.some(dr=>dr.points.some(pt=>HOURLY[key(pt)]));
+  if(failed) document.querySelector('.hero-band').insertAdjacentHTML('afterend','<div class="err">Could not reach the National Weather Service. Check your connection, then tap Refresh.</div>');
   document.querySelectorAll('.err').forEach((e,i,a)=>{ if(!failed||i<a.length-1) e.remove(); });
   LOADED_AT=Date.now(); FORCE=false;
   document.getElementById('updated').textContent=(failed?'Last attempted ':'Updated ')+fmtTime(LOADED_AT);
@@ -375,6 +371,8 @@ async function load(force){
 }
 
 document.addEventListener('click',e=>{
+  const trip=e.target.closest('[data-trip]');
+  if(trip){SEL=+trip.dataset.trip;renderWeek();renderDetail();return;}
   const b=e.target.closest('[data-day]'); if(!b) return;
   const selector=b.classList.contains('dh')?'.dh':'.cell';
   const buttons=[...document.querySelectorAll(selector)], index=buttons.indexOf(b);

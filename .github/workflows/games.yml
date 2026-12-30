@@ -1,0 +1,25 @@
+name: Refresh Spencer basketball schedule
+on:
+  schedule:
+    - cron: '23 4,16 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node sync-games.mjs
+      - name: Save schedule changes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add games.js
+          git diff --cached --quiet && exit 0
+          git commit -m 'Refresh Spencer game dates and venues'
+          git pull --rebase
+          git push

@@ -1,10 +1,12 @@
 # The Family Drive Forecast
 
-A responsive family drive forecast for Spencer, Highway 71 and Storm Lake. The site is static: serve `index.html`, `styles.css`, `theme.js` and `roads.json` together, or use GitHub Pages. No build step is needed.
+A responsive family drive forecast for Spencer, Highway 71 and Storm Lake. The site is static: serve `index.html`, `styles.css`, `theme.js` `games.js` and `roads.json` together, or use GitHub Pages. No build step is needed.
 
 ## Family schedule
 
-Edit `DRIVES`, `GAMES` and `TOWNS` near the top of the script in `index.html` to change routes, departure times or game travel. Empty game schedules display a friendly placeholder. Forecast ratings and data fetching are independent of the responsive styles in `styles.css`.
+Edit `DRIVES`, `GAMES` and `TOWNS` near the top of the script in `index.html` to change routes, departure times or game travel. Beth’s weekday schedule leads the page. Route samples run south in the morning and north in the afternoon. Game cards include weekends and show town forecasts for tipoff and 150 minutes later, with no estimate of actual game length or road conditions en route.
+
+Run `node sync-games.mjs` to refresh the Spencer girls basketball schedule from the public team site. The games workflow runs twice daily. It saves only fixture information, keeps the previous copy if the source fails, and leaves manual GAMES entries intact. Check away-town aliases in the importer and add missing coordinates to TOWNS for new opponents. Forecast ratings and data fetching are independent of the responsive styles in `styles.css`.
 
 ## Browser checks
 
